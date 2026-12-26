@@ -44,7 +44,7 @@ async function orders() {
     const s = el("select");
     ["Placed", "Preparing", "Ready", "Collected", "Cancelled"].forEach(v => s.add(new Option(v, v, false, v === o.status)));
     s.onchange = () => run(async () => { await api("orders/" + o.id, "PATCH", { status: s.value }); s.blur(); await orders(); });
-    return row(el("b", "Token " + (o.token ?? o.id)), el("span", o.items.map(i => `${i.quantity} × ${i.name}`).join(", ") + ` | ₹${o.total} | ${o.pickup} | ${o.user_id}`), s);
+    return row(el("b", "Token " + (o.id)), el("span", o.items.map(i => `${i.quantity} × ${i.name}`).join(", ") + ` | Total ₹${o.total} | Pickup: ${o.pickup} | Campus ID: ${o.user_id} | Ordered: ${new Date(o.created.replace(" ", "T") + "Z").toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}`), s);
   }));
 }
 async function menu() {
