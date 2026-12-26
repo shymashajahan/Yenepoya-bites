@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Yenepoya Bites</title>
+    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="upgrade.css">
+</head>
+<body>
+
+<header>
+    <div class="logo"><img src="yen logo.png" alt="" class="brand-img"> Yenepoya Bites</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="preorder.html">Pre-Order</a>
+        <a href="orders.html">My Orders</a>
+        <a href="profile.html">Profile</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <a href="cart.html" class="cart-btn">🛒 Cart <span id="cartCount">0</span></a>
+</header>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <span class="badge">💬 Need Help?</span>
+        <h1>Contact Us</h1>
+        <p>We're here to help with your canteen orders.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h3>Visit Us</h3>
+            <p>College Main Canteen<br>Campus Building</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h3>Call Us</h3>
+            <p>+91 98765 43210<br>9:00 AM - 5:00 PM</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>Email</h3>
+            <p>canteen@college.edu</p>
+        </div>
+
+    </div>
+
+    <div class="contact-form">
+
+        <h2>Send Us a Message</h2>
+
+        <form onsubmit="sendMessage(event)">
+
+            <div class="form-grid">
+
+                <label>
+                    Your Name
+                    <input type="text" placeholder="Enter your name" required>
+                </label>
+
+                <label>
+                    Email
+                    <input type="email" placeholder="Enter your email" required>
+                </label>
+
+            </div>
+
+            <label>
+                Subject
+                <input type="text" placeholder="What is your message about?" required>
+            </label>
+
+            <label>
+                Message
+                <textarea rows="6" placeholder="Write your message here..." required></textarea>
+            </label>
+
+            <button class="btn primary">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Yenepoya Bites. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="api.js"></script>
+</body>
+</html>

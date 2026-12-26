@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Dashboard | Yenepoya Bites</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Arial,sans-serif;background:#eef4ef;color:#173b2b;display:flex;min-height:100vh}
+aside{width:220px;background:#0e3d22;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:10px}
+aside button{background:none;border:0;color:#fff;text-align:left;padding:12px;border-radius:8px;font-size:15px;cursor:pointer}aside button.on{background:#3d8b1e}
+main{flex:1;padding:28px;min-width:0}h1{margin-bottom:18px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}.stats div,form,.row{background:#fff;border-radius:10px;padding:16px}.stats b{display:block;font-size:28px;color:#3d8b1e}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.row span{flex:1;min-width:180px}.row img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:20px}
+input,select,.row button,form button{padding:9px;border:1px solid #b9d3c1;border-radius:7px;font:inherit;background:#fff}
+.go{background:#3d8b1e!important;color:#fff;cursor:pointer}[hidden]{display:none!important}
+@media(max-width:700px){body{display:block}aside{width:auto;flex-direction:row;flex-wrap:wrap}main{padding:16px}}
+</style></head><body>
+<aside><h2>Staff panel</h2><button id="tabOrders" class="on">Orders</button><button id="tabMenu">Food menu</button><button id="tabMessages">Messages</button><button id="reset">Reset student password</button><button id="out">Log out</button></aside>
+<main>
+<section id="ordersView"><h1>Orders</h1><div class="stats" id="stats"></div><div id="list"></div></section>
+<section id="menuView" hidden><h1>Food menu</h1>
+<form id="food"><input name="name" placeholder="Food name" required><input name="price" type="number" min="1" placeholder="Price ₹" required>
+<select name="category"><option>breakfast</option><option>lunch</option><option>snacks</option><option>beverages</option></select>
+<input name="description" placeholder="Short description"><input name="photo" type="file" accept="image/*" aria-label="Photo">
+<button class="go">Save food</button><button type="reset">Clear</button></form>
+<div id="items"></div></section>
+<section id="messagesView" hidden><h1>Student messages</h1><div id="inbox"></div></section>
+</main>
+<script src="api.js"></script>
+<script>
+const el = (tag, text = "") => Object.assign(document.createElement(tag), { textContent: text });
+const form = $("food");
+let editing = null;
+const run = async job => { try { await job(); } catch (e) { alert(e.message); } };
+const button = (text, onclick) => Object.assign(el("button", text), { type: "button", onclick });
+const row = (...parts) => { const d = el("div"); d.className = "row"; d.append(...parts); return d; };
+
+async function orders() {
+  const all = await api("orders");
+  const live = all.filter(o => !["Collected", "Cancelled"].includes(o.status));
+  const sales = all.filter(o => o.status === "Collected").reduce((s, o) => s + o.total, 0);
+  $("stats").replaceChildren(...[["Waiting", live.length], ["All orders", all.length], ["Collected sales", "₹" + sales]].map(([label, n]) => {
+    const d = el("div", label); d.prepend(el("b", n)); return d;
+  }));
+  $("list").replaceChildren(...all.map(o => {
+    const s = el("select");
+    ["Placed", "Preparing", "Ready", "Collected", "Cancelled"].forEach(v => s.add(new Option(v, v, false, v === o.status)));
+    s.onchange = () => run(async () => { await api("orders/" + o.id, "PATCH", { status: s.value }); s.blur(); await orders(); });
+    return row(el("b", "Token " + (o.token ?? o.id)), el("span", o.items.map(i => `${i.quantity} × ${i.name}`).join(", ") + ` | ₹${o.total} | ${o.pickup} | ${o.user_id}`), s);
+  }));
+}
+async function menu() {
+  $("items").replaceChildren(...(await api("menu")).map(f => {
+    const img = el("img"); img.src = f.image; img.alt = "";
+    const save = changes => run(async () => { await api("menu", "POST", { ...f, ...changes }); await menu(); });
+    return row(img, el("span", `${f.name}, ₹${f.price} (${f.category})`),
+      button(f.available ? "Mark sold out" : "Sold out: make available", () => save({ available: !f.available })),
+      button("Edit", () => { editing = f; for (const k of ["name", "price", "category", "description"]) form.elements[k].value = f[k]; scrollTo(0, 0); }),
+      button("Delete", () => { if (confirm(`Delete ${f.name}?`)) run(async () => { await api("menu/" + f.id, "DELETE"); await menu(); }); }));
+  }));
+}
+async function shrink(file) {
+  const bmp = await createImageBitmap(file), k = Math.min(1, 500 / bmp.width);
+  const c = Object.assign(document.createElement("canvas"), { width: bmp.width * k, height: bmp.height * k });
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.8);
+}
+form.onsubmit = e => {
+  e.preventDefault();
+  run(async () => {
+    const v = k => form.elements[k].value, file = form.elements.photo.files[0];
+    await api("menu", "POST", { id: editing?.id, name: v("name"), price: Number(v("price")), category: v("category"),
+      description: v("description"), image: file ? await shrink(file) : editing?.image || "", available: editing ? editing.available : 1 });
+    form.reset(); await menu();
+  });
+};
+form.onreset = () => editing = null;
+async function inbox() {
+  const list = await api("messages");
+  $("inbox").replaceChildren(...list.map(m => row(el("span", `${m.user_id}: ${m.subject}. ${m.message}` + (m.reply ? ` (Replied: ${m.reply})` : "")),
+    button(m.reply ? "Change reply" : "Reply", () => {
+      const reply = prompt("Your reply:", m.reply);
+      if (reply !== null) run(async () => { await api("messages/" + m.id, "PATCH", { reply }); await inbox(); });
+    }))));
+  if (!list.length) $("inbox").textContent = "No messages yet.";
+}
+const show = view => ["Orders", "Menu", "Messages"].forEach(n => {
+  $(n.toLowerCase() + "View").hidden = n !== view;
+  $("tab" + n).className = n === view ? "on" : "";
+});
+$("tabOrders").onclick = () => show("Orders");
+$("tabMenu").onclick = () => show("Menu");
+$("tabMessages").onclick = () => { show("Messages"); run(inbox); };
+$("reset").onclick = () => {
+  const id = prompt("Check the student's ID card, then enter their Campus ID:");
+  if (id) run(async () => { const r = await api("reset", "POST", { id: id.trim() }); alert(`Temporary password for ${r.name}: ${r.temp}`); });
+};
+$("out").onclick = () => run(async () => { await api("logout", "POST"); localStorage.removeItem("yenepoyaLoggedIn"); location.href = "index.html"; });
+api("me").then(u => {
+  if (u.role !== "admin") return location.href = "index.html";
+  run(orders); run(menu);
+  setInterval(() => { if (document.activeElement.tagName !== "SELECT") orders().catch(() => {}); }, 10000);
+}).catch(() => location.href = "index.html");
+</script></body></html>

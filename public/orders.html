@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Orders | Yenepoya Bites</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="upgrade.css"></head>
+<body><header><div class="logo"><img src="yen logo.png" alt="" class="brand-img"> Yenepoya Bites</div>
+<nav><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="preorder.html">Pre-Order</a><a href="orders.html">My Orders</a></nav></header>
+<main class="page-container"><h1>My Orders</h1><p id="ready" role="alert" hidden style="background:#3d8b1e;color:#fff;padding:14px;border-radius:8px;font-weight:bold"></p><p id="note">Loading orders…</p><div id="list"></div></main>
+<script src="script.js"></script><script src="api.js"></script>
+<script>
+const isAdmin = false;
+const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+async function load() {
+  try {
+    const orders = await api("orders");
+    const ready = orders.filter(o => o.status === "Ready").map(o => o.token ?? o.id);
+    const text = ready.length ? `Your food is ready. Collect token ${ready.join(", ")}.` : "";
+    if (text && $("ready").textContent !== text) navigator.vibrate?.(300);
+    $("ready").textContent = text; $("ready").hidden = !text;
+    document.title = text ? "Food ready! | Yenepoya Bites" : "My Orders | Yenepoya Bites";
+    $("note").textContent = orders.length ? "" : "No orders yet.";
+    $("list").replaceChildren(...orders.map(o => {
+      const card = el("div", ""); card.className = "contact-card";
+      card.append(el("h3", `Token ${o.token ?? o.id}: ${o.status}`),
+        el("p", o.items.map(i => `${i.quantity} × ${i.name}`).join(", ")),
+        el("p", `₹${o.total}, pickup ${o.pickup}` + (isAdmin ? `, student ${o.user_id}` : "")));
+      if (isAdmin) {
+        const s = el("select", "");
+        ["Placed","Preparing","Ready","Collected","Cancelled"].forEach(v => s.add(new Option(v, v, false, v === o.status)));
+        s.onchange = async () => { await api("orders/" + o.id, "PATCH", { status: s.value }); s.blur(); load(); };
+        card.append(s);
+      }
+      return card;
+    }));
+  } catch (e) { $("note").textContent = e.message; }
+}
+load(); setInterval(() => { if (document.activeElement.tagName !== "SELECT") load(); }, 10000);
+</script></body></html>

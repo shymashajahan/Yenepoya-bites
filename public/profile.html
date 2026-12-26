@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Profile - Yenepoya Bites</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <style>
+
+        .profile-container {
+
+            max-width: 900px;
+
+            margin: 40px auto;
+
+            padding: 20px;
+
+        }
+
+
+        .profile-heading {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .profile-heading h1 {
+
+            font-size: 38px;
+
+            margin: 10px 0;
+
+        }
+
+
+        .profile-heading p {
+
+            color: #777;
+
+        }
+
+
+        .profile-card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 4px 18px rgba(0,0,0,0.08);
+
+        }
+
+
+        .student-id-box {
+
+            background: #f5f5f5;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .student-id-box strong {
+
+            font-size: 17px;
+
+        }
+
+
+        .profile-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            font-weight: 600;
+
+        }
+
+
+        input,
+        textarea {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 12px;
+
+            margin-top: 7px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+
+        }
+
+
+        textarea {
+
+            resize: vertical;
+
+        }
+
+
+        .full-field {
+
+            grid-column: 1 / -1;
+
+        }
+
+
+        .profile-actions {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 25px;
+
+        }
+
+
+        .save-btn {
+
+            padding: 12px 25px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #222;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+
+        .save-btn:hover {
+
+            background: #444;
+
+        }
+
+
+        .clear-btn {
+
+            padding: 12px 25px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #dc3545;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+
+        .clear-btn:hover {
+
+            background: #b02a37;
+
+        }
+
+
+        .message {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 12px;
+
+            border-radius: 7px;
+
+            background: #d4edda;
+
+            color: #155724;
+
+        }
+
+
+        .message.show {
+
+            display: block;
+
+        }
+
+
+        .profile-info {
+
+            margin-top: 30px;
+
+            padding: 20px;
+
+            background: #f8f8f8;
+
+            border-radius: 10px;
+
+        }
+
+
+        .profile-info h2 {
+
+            margin-top: 0;
+
+        }
+
+
+        .info-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            padding: 8px 0;
+
+            border-bottom: 1px solid #ddd;
+
+        }
+
+
+        .info-row:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .profile-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .full-field {
+
+                grid-column: auto;
+
+            }
+
+
+            .profile-actions {
+
+                flex-direction: column;
+
+            }
+
+        }
+
+    </style>
+
+<link rel="stylesheet" href="upgrade.css">
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+     ========================= -->
+
+<header>
+
+    <div class="logo">
+
+        <img src="yen logo.png" alt="" class="brand-img"> Yenepoya Bites
+
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="menu.html">
+            Menu
+        </a>
+
+        <a href="preorder.html">
+            Pre-Order
+        </a>
+
+        <a href="orders.html">
+            My Orders
+        </a>
+
+        <a href="profile.html"
+           class="active">
+            Profile
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <a href="cart.html"
+       class="cart-btn">
+
+        🛒 Cart
+
+        <span id="cartCount">
+            0
+        </span>
+
+    </a>
+
+</header>
+
+
+
+<!-- =========================
+     PROFILE
+     ========================= -->
+
+<main class="profile-container">
+
+
+    <div class="profile-heading">
+
+        <span class="badge">
+            👤 Student Profile
+        </span>
+
+        <h1>
+            My Profile
+        </h1>
+
+        <p>
+            Save and manage your personal
+            information.
+        </p>
+
+    </div>
+
+
+
+    <div class="profile-card">
+
+
+        <!-- STUDENT ID -->
+
+        <div class="student-id-box">
+
+            👤 Logged-in Student ID:
+
+            <strong id="displayStudentId">
+                Not Available
+            </strong>
+
+        </div>
+
+
+
+        <!-- PROFILE FORM -->
+
+        <form id="profileForm"
+              onsubmit="saveProfile(event)">
+
+
+            <div class="profile-grid">
+
+
+                <label>
+
+                    Full Name
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required>
+
+                </label>
+
+
+
+                <label>
+
+                    Student ID
+
+                    <input
+                        type="text"
+                        id="studentId"
+                        placeholder="Enter your student ID"
+                        required>
+
+                </label>
+
+
+
+                <label>
+
+                    College Email
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="student@college.edu"
+                        required>
+
+                </label>
+
+
+
+                <label>
+
+                    Phone Number
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="+91 XXXXX XXXXX"
+                        required>
+
+                </label>
+
+
+
+                <label class="full-field">
+
+                    Department
+
+                    <input
+                        type="text"
+                        id="department"
+                        placeholder="Enter your department">
+
+                </label>
+
+
+
+                <label class="full-field">
+
+                    Address
+
+                    <textarea
+                        id="address"
+                        rows="4"
+                        placeholder="Enter your address"></textarea>
+
+                </label>
+
+
+            </div>
+
+
+
+            <div class="profile-actions">
+
+                <button
+                    type="submit"
+                    class="save-btn">
+
+                    💾 Save Profile
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="clear-btn"
+                    onclick="clearProfile()">
+
+                    🗑 Clear Profile
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+
+
+        <!-- MESSAGE -->
+
+        <div id="saveMessage"
+             class="message">
+
+            ✓ Profile saved successfully!
+
+        </div>
+
+
+
+        <!-- SAVED PROFILE -->
+
+        <div class="profile-info">
+
+            <h2>
+                Saved Profile
+            </h2>
+
+
+            <div class="info-row">
+
+                <span>
+                    Name
+                </span>
+
+                <strong id="savedName">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    Student ID
+                </span>
+
+                <strong id="savedStudentId">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    Email
+                </span>
+
+                <strong id="savedEmail">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    Phone
+                </span>
+
+                <strong id="savedPhone">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    Department
+                </span>
+
+                <strong id="savedDepartment">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    Address
+                </span>
+
+                <strong id="savedAddress">
+                    -
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+     ========================= -->
+
+<footer>
+
+    <p>
+        © 2026 Yenepoya Bites.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+
+
+<script>
+
+/* ==========================================
+   GET CURRENT STUDENT ID
+   ========================================== */
+
+function getStudentId() {
+
+    return localStorage.getItem("studentId");
+
+}
+
+
+/* ==========================================
+   GET PROFILE KEY
+   ========================================== */
+
+function getProfileKey(studentId) {
+
+    return "campusProfile_" + studentId;
+
+}
+
+
+/* ==========================================
+   SAVE PROFILE
+   ========================================== */
+
+function saveProfile(event) {
+
+    event.preventDefault();
+
+
+    const fullName =
+        document.getElementById(
+            "fullName"
+        ).value.trim();
+
+
+    const studentId =
+        document.getElementById(
+            "studentId"
+        ).value.trim();
+
+
+    const email =
+        document.getElementById(
+            "email"
+        ).value.trim();
+
+
+    const phone =
+        document.getElementById(
+            "phone"
+        ).value.trim();
+
+
+    const department =
+        document.getElementById(
+            "department"
+        ).value.trim();
+
+
+    const address =
+        document.getElementById(
+            "address"
+        ).value.trim();
+
+
+
+    /* Student ID is required */
+
+    if (studentId === "") {
+
+        alert(
+            "Please enter your Student ID."
+        );
+
+        return;
+
+    }
+
+
+
+    /* Create profile */
+
+    const profile = {
+
+        fullName: fullName,
+
+        studentId: studentId,
+
+        email: email,
+
+        phone: phone,
+
+        department: department,
+
+        address: address
+
+    };
+
+
+
+    /*
+     * Save profile separately
+     * using Student ID.
+     */
+
+    localStorage.setItem(
+
+        getProfileKey(studentId),
+
+        JSON.stringify(profile)
+
+    );
+
+
+
+    /*
+     * Set this student as
+     * current student.
+     */
+
+    localStorage.setItem(
+        "studentId",
+        studentId
+    );
+
+
+    localStorage.setItem(
+        "studentName",
+        fullName
+    );
+
+
+    localStorage.setItem(
+        "studentEmail",
+        email
+    );
+
+
+    localStorage.setItem(
+        "studentPhone",
+        phone
+    );
+
+
+
+    showProfile(profile);
+
+
+    const message =
+        document.getElementById(
+            "saveMessage"
+        );
+
+
+    message.classList.add("show");
+
+
+    setTimeout(function() {
+
+        message.classList.remove(
+            "show"
+        );
+
+    }, 2500);
+
+}
+
+
+
+/* ==========================================
+   LOAD CURRENT STUDENT PROFILE
+   ========================================== */
+
+function loadProfile() {
+
+    const studentId =
+        getStudentId();
+
+
+    if (!studentId) {
+
+        document.getElementById(
+            "displayStudentId"
+        ).textContent =
+            "Please enter Student ID";
+
+        return;
+
+    }
+
+
+
+    document.getElementById(
+        "displayStudentId"
+    ).textContent =
+        studentId;
+
+
+
+    const savedProfile =
+        localStorage.getItem(
+            getProfileKey(studentId)
+        );
+
+
+
+    if (!savedProfile) {
+
+        return;
+
+    }
+
+
+
+    const profile =
+        JSON.parse(savedProfile);
+
+
+    showProfile(profile);
+
+}
+
+
+
+/* ==========================================
+   SHOW PROFILE
+   ========================================== */
+
+function showProfile(profile) {
+
+    document.getElementById(
+        "displayStudentId"
+    ).textContent =
+        profile.studentId;
+
+
+    document.getElementById(
+        "fullName"
+    ).value =
+        profile.fullName;
+
+
+    document.getElementById(
+        "studentId"
+    ).value =
+        profile.studentId;
+
+
+    document.getElementById(
+        "email"
+    ).value =
+        profile.email;
+
+
+    document.getElementById(
+        "phone"
+    ).value =
+        profile.phone;
+
+
+    document.getElementById(
+        "department"
+    ).value =
+        profile.department;
+
+
+    document.getElementById(
+        "address"
+    ).value =
+        profile.address;
+
+
+
+    document.getElementById(
+        "savedName"
+    ).textContent =
+        profile.fullName || "-";
+
+
+    document.getElementById(
+        "savedStudentId"
+    ).textContent =
+        profile.studentId || "-";
+
+
+    document.getElementById(
+        "savedEmail"
+    ).textContent =
+        profile.email || "-";
+
+
+    document.getElementById(
+        "savedPhone"
+    ).textContent =
+        profile.phone || "-";
+
+
+    document.getElementById(
+        "savedDepartment"
+    ).textContent =
+        profile.department || "-";
+
+
+    document.getElementById(
+        "savedAddress"
+    ).textContent =
+        profile.address || "-";
+
+}
+
+
+
+/* ==========================================
+   CLEAR CURRENT STUDENT PROFILE
+   ========================================== */
+
+function clearProfile() {
+
+    const studentId =
+        getStudentId();
+
+
+    if (!studentId) {
+
+        alert(
+            "No Student ID found."
+        );
+
+        return;
+
+    }
+
+
+
+    const confirmation =
+        confirm(
+            "Are you sure you want to clear the profile for Student ID " +
+            studentId +
+            "?"
+        );
+
+
+    if (!confirmation) {
+
+        return;
+
+    }
+
+
+
+    localStorage.removeItem(
+        getProfileKey(studentId)
+    );
+
+
+
+    document.getElementById(
+        "profileForm"
+    ).reset();
+
+
+    document.getElementById(
+        "displayStudentId"
+    ).textContent =
+        studentId;
+
+
+    document.getElementById(
+        "savedName"
+    ).textContent = "-";
+
+
+    document.getElementById(
+        "savedStudentId"
+    ).textContent = "-";
+
+
+    document.getElementById(
+        "savedEmail"
+    ).textContent = "-";
+
+
+    document.getElementById(
+        "savedPhone"
+    ).textContent = "-";
+
+
+    document.getElementById(
+        "savedDepartment"
+    ).textContent = "-";
+
+
+    document.getElementById(
+        "savedAddress"
+    ).textContent = "-";
+
+
+    alert(
+        "Profile cleared successfully."
+    );
+
+}
+
+
+
+/* ==========================================
+   CART COUNT
+   ========================================== */
+
+function updateCartCount() {
+
+    const cartCount =
+        document.getElementById(
+            "cartCount"
+        );
+
+
+    const cart =
+        JSON.parse(
+            localStorage.getItem("cart")
+        ) || [];
+
+
+    let count = 0;
+
+
+    cart.forEach(function(item) {
+
+        count +=
+            Number(item.quantity) || 1;
+
+    });
+
+
+    cartCount.textContent =
+        count;
+
+}
+
+
+
+/* ==========================================
+   PAGE LOAD
+   ========================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadProfile();
+
+        updateCartCount();
+
+    }
+);
+
+</script>
+
+
+<script src="script.js"></script>
+<script src="api.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+.brand-img { width: 40px; height: 40px; object-fit: contain; vertical-align: middle; }
+.theme-toggle, .stepper button { border: 1px solid #3d8b1e; background: transparent; color: #3d8b1e; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.theme-toggle { padding: 7px 12px; }
+.food-search { display: block; width: min(420px, 100%); margin: 0 auto 18px; padding: 12px 16px; border: 2px solid #3d8b1e; border-radius: 10px; font-size: 16px; }
+.no-match { text-align: center; }
+.search-hidden { display: none !important; }
+.stepper { display: flex; gap: 6px; justify-content: center; }
+.stepper button { width: 38px; height: 38px; font-size: 20px; }
+.stepper input { max-width: 70px; text-align: center; }
+.food-grid .food-card { transition: border-color .2s; border: 2px solid transparent; }
+.food-grid .food-card:hover { border-color: #3d8b1e; }
+:focus-visible { outline: 3px solid #7cc35a; outline-offset: 2px; }
+@media (max-width: 600px) { header { flex-wrap: wrap; height: auto; gap: 8px; } header nav { order: 3; width: 100%; flex-wrap: wrap; justify-content: center; } }
+
+html.dark { color-scheme: dark; }
+html.dark body, html.dark .hero { background: #0f1a13 !important; color: #e6f2e9 !important; }
+html.dark :is(header, .features, .food-card, .form-card, .order-card, .profile-card, .contact-card, .contact-form, .cart-items, .cart-summary, .feature-card, .login-box, .login-tab, .summary-card, .order-summary) { background: #18281e !important; color: #e6f2e9 !important; }
+html.dark :is(h1, h2, h3, p, label, nav a, .user-name) { color: #e6f2e9 !important; }
+html.dark :is(input, textarea, select) { background: #0f1a13 !important; color: #e6f2e9 !important; }
+html.dark :is(.theme-toggle, .stepper button) { color: #9bdc7c; }
+
+/* Staff page */
+.staff h1 { margin-bottom: 16px; }
+.staff details { background: #fff; border: 1px solid #c9dfd2; border-radius: 10px; padding: 14px 18px; margin-bottom: 22px; }
+.staff summary { cursor: pointer; font-weight: bold; color: #08783f; }
+.staff #stock { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 14px; }
+.staff #stock label { display: flex !important; align-items: center; gap: 10px; margin: 0; }
+.staff #stock input { width: 18px; height: 18px; margin: 0; accent-color: #3d8b1e; }
+.staff #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.staff .contact-card { text-align: left; border: 1px solid #c9dfd2; border-top: 5px solid #3d8b1e; border-radius: 10px; }
+html.dark .staff details { background: #18281e; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tools input { flex-basis: 100%; }
+.chip { border: 1px solid #3d8b1e; background: #fff; color: #286311; border-radius: 20px; padding: 8px 14px; cursor: pointer; }
+.chip.on { background: #3d8b1e; color: #fff; }
+.total-bar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: min(460px, 92%); padding: 15px; border: 0; border-radius: 12px; background: #286311; color: #fff; font-weight: bold; font-size: 15px; cursor: pointer; z-index: 50; }
+.total-bar[hidden] { display: none; }
+
+.contact-form + .contact-form { margin-top: 24px; }
+.history-item, .contact-form details { padding: 10px 0; border-bottom: 1px solid #d9eee2; }
+.contact-form summary { cursor: pointer; font-weight: bold; }
